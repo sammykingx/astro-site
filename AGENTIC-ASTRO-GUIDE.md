@@ -29,7 +29,7 @@ my-astro-site/
 ### File A: `AGENTS.md` (Root Directory)
 *Stewarded by the Agentic AI Foundation under the Linux Foundation. Keep under 100 lines to preserve context window efficiency.*
 - Stack & Commands: Explicitly state your Astro version, styling tool (e.g., Tailwind v4 or CSS Variables), plain JavaScript preference, and exact build/check commands (npm run build, npx astro check).
-  - **[How I Write My AGENTS.md Files - Best Practices](https://www.youtube.com/watch?v=6w88NVf2_lY&t=790s)**
+  - **[How I Write My AGENTS.md Files - Best Practices](f)**
 
 - Astro Architecture Rules: Force the agent to default to static .astro components with zero client-side JavaScript. Ban heavy UI frameworks unless explicitly requested, and specify when interactive islands (client:visible vs client:load) are allowed.
   - **[Improve your AI code output with AGENTS.md (+ my best tips)](https://www.builder.io/blog/agents-md)**
