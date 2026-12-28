@@ -8,10 +8,17 @@ This template uses plain JavaScript across `.astro` frontmatter and `.js` module
 astro-app/
 ├── public/                       # Static files served as-is (favicon, fonts, manifest)
 ├── src/
+│   ├── constants.ts              # holds site identity (name, nav links) that layouts and components all read
 │   ├── assets/                   # Vite-processed images, SVGs, and media
+│   ├── loaders/                  # Typescript data builders
+│   │   ├── global/               # 
+|   │   │   ├── header.ts
+|   │   │   ├── footer.ts
+|   │   │   ├── ...
+|   |   ├── ...
 │   ├── components/
 │   │   ├── ui/                   # Small, reusable primitives (Button, Modal, Dropdown)
-│   │   ├── layout/               # Persistent chrome (Navbar, Footer, Sidebar)
+│   │   ├── global/               # Persistent chrome (Navbar, Footer, Sidebar)
 │   │   ├── sections/             # Swappable page blocks (Hero, FeaturesGrid, FAQ, CTA)
 │   │   └── features/             # app-like, stateful, or backend-connected modules (AuthForm, DataTable)
 │   ├── layouts/                  # HTML document shells (BaseLayout, AuthLayout)
@@ -25,12 +32,14 @@ astro-app/
 │   │   └── utils/                # Pure JS helpers (formatters, class mergers)
 │   ├── pages/                    # File-based routes (index.astro, about.astro, etc.)
 │   └── styles/                   # Modular CSS architecture
-│       ├── global.css            # Main entry point importing the partials below
+│       ├── app.css               # Main entry point importing the partials below
+│       ├── base.css              # Fonts, darkmode setup, etc
 │       ├── theme.css             # Tailwind v4 @theme variables (colors, fonts, spacing)
 │       ├── keyframes.css         # Custom @keyframes and animation definitions
 │       └── components.css        # Reusable multi-utility classes (@layer components)
 ├── astro.config.mjs
-└── package.json
+├── package.json
+├── tsconfig.json
 └── package-lock.json
 ```
 
@@ -47,7 +56,7 @@ Holds images, SVGs, and media files imported inside .astro components or .js mod
 
 Holds small, presentation-focused building blocks (``Button.astro``, ``Badge.astro``, ``Modal.astro``, ``Dropdown.astro``). Components here should stay reusable across projects, accept ``props/slots`` cleanly, and avoid hardcoding specific page sections or backend API logic.
 
-4. ``src/components/layout/`` — Persistent Structural Chrome
+4. ``src/components/global/`` — Persistent Structural Chrome
 
 Holds recurring structural frames around pages (``Navbar.astro``, ``Footer.astro``, ``Sidebar.astro``). Use this folder for navigation bars, footers, and sidebars that frame routes consistently.
 

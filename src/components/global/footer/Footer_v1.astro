@@ -1,0 +1,55 @@
+---
+import { getFooterData } from "../../../loaders/global/footer";
+
+const { siteName, initial, builtBy, year, wordmarkSize, columns } = getFooterData();
+---
+
+<footer class="bg-slate-950 text-slate-400">
+	<div class="@container mx-auto max-w-6xl px-6 pt-16 pb-8">
+		<div class="grid gap-10 sm:grid-cols-2 lg:grid-cols-[2fr_1fr_1.5fr_1fr_1fr]">
+			<a href="/" class="flex items-center gap-3 self-start text-lg font-semibold text-white">
+				<span aria-hidden="true" class="grid size-8 place-items-center rounded-lg bg-linear-to-br from-violet-500 to-violet-800">
+					{initial}
+				</span>
+				{siteName}
+			</a>
+
+			{columns.map(({ title, links }) => (
+				<div>
+					<h2 class="text-sm font-semibold uppercase text-white">{title}</h2>
+					<ul class="mt-3 space-y-2">
+						{links.map(({ href, label }) => (
+							<li>
+								<a href={href} class="wrap-break-word hover:text-white">{label}</a>
+							</li>
+						))}
+					</ul>
+				</div>
+			))}
+		</div>
+
+		<p
+			aria-hidden="true"
+			class="my-12 select-none overflow-hidden whitespace-nowrap bg-linear-to-b from-violet-900/60 to-violet-950/60 bg-clip-text text-center font-bold leading-none tracking-tighter text-transparent"
+			style={`font-size: ${wordmarkSize}`}
+		>
+			{siteName}
+		</p>
+
+		<div class="flex flex-col gap-2 text-sm sm:flex-row sm:justify-between">
+			<p>
+				&copy; {year} {siteName}. All rights reserved.
+				<a href="/privacy" class="ml-2 text-white underline underline-offset-4">Privacy</a>
+			</p>
+			<p>Built by <span class="text-white">{builtBy}</span></p>
+		</div>
+	</div>
+
+	<a
+		href="#top"
+		aria-label="Back to top"
+		class="fixed right-6 bottom-6 grid size-10 place-items-center rounded-full border-2 border-violet-400 bg-slate-950 text-white hover:bg-violet-950"
+	>
+		<span aria-hidden="true">&uarr;</span>
+	</a>
+</footer>

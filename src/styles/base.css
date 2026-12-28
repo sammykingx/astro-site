@@ -1,0 +1,18 @@
+/* Inter - body font */
+/* @import "@fontsource/inter"; */
+
+/* @import "@fontsource/inter/400.css";
+@import "@fontsource/inter/500.css";
+@import "@fontsource/inter/600.css"; */
+
+/* For headings */
+/* @import "@fontsource/space-grotesk"; */
+
+/* mono */
+/* @import "@fontsource/jetbrains-mono"; */
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+[x-cloak] {
+    display: none !important;
+}
