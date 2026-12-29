@@ -1,0 +1,87 @@
+---
+/**
+ * Hero: Editorial Campaign
+ *
+ * Look:    full-screen, giant serif wordmark behind a cut-out portrait, award
+ *          badge, italic headline and a centred button. Olive backdrop, grain.
+ * Suits:   product launches in eyewear, fashion, grooming, jewellery.
+ * Avoid:   clients without a sharp portrait, or with long names.
+ * Needs:   transparent cut-out (head and torso, flat bottom edge, 1500px+ tall),
+ *          a 4 to 9 letter word, a short headline.
+ * Nav:     put an overlay header in the "nav" slot.
+ * Restyle: gradient colours, font, image height.
+ * Install: npm i @fontsource/cormorant-garamond
+ */
+
+ // import "@fontsource/cormorant-garamond/500.css";
+// import "@fontsource/cormorant-garamond/400-italic.css";
+
+import { Image } from "astro:assets";
+import {
+	getMarlowHeroData,
+	type MarlowHeroProps,
+} from "../../../../loaders/hero/marlow";
+
+interface Props extends MarlowHeroProps {}
+
+const {
+	wordmark, tagline, headline, description, image, imageAlt,
+	cta, ctaNote, badge, wordmarkSize, leaves,
+} = getMarlowHeroData(Astro.props);
+---
+
+<section class="@container relative isolate flex min-h-svh flex-col overflow-hidden bg-linear-to-br from-[#4a5248] via-[#6f6e60] to-[#57574c] text-stone-100 font-['Cormorant_Garamond',serif]">
+	<div class="grain pointer-events-none absolute inset-0 -z-10 opacity-25 mix-blend-overlay"></div>
+
+	<div class="relative z-30"><slot name="nav" /></div>
+
+	<div class="px-[4cqw] pt-16">
+		<h1 class="text-center font-medium uppercase leading-[0.8]" style={`font-size: ${wordmarkSize}`}>
+			{wordmark}
+		</h1>
+
+		<div class="relative z-20 mt-6 flex items-center justify-between gap-4">
+			{badge ? (
+				<div class="flex items-center gap-2 text-center">
+					{[false, true].map((mirrored) => (
+						<svg viewBox="0 0 24 60" class:list={["h-14 w-6 fill-current", mirrored && "order-last -scale-x-100"]} aria-hidden="true">
+							{leaves.map(({ x, y, angle }) => (
+								<ellipse cx={x} cy={y} rx="2" ry="4.5" transform={`rotate(${angle} ${x} ${y})`} />
+							))}
+						</svg>
+					))}
+					<p class="leading-tight">
+						<span class="block text-xl md:text-3xl">{badge.title}</span>
+						<span class="block italic md:text-lg">{badge.subtitle}</span>
+					</p>
+				</div>
+			) : <span />}
+			<p class="text-right text-lg italic md:text-2xl">{tagline}</p>
+		</div>
+	</div>
+
+	<Image
+		src={image}
+		alt={imageAlt}
+		widths={[640, 1024, 1500]}
+		sizes="(min-width: 768px) 60vw, 100vw"
+		loading="eager"
+		fetchpriority="high"
+		class="absolute bottom-0 left-1/2 z-10 h-[75%] w-full -translate-x-1/2 object-contain object-bottom"
+	/>
+
+	<div class="relative z-20 mt-auto flex flex-col items-center bg-linear-to-t from-black/60 to-transparent px-6 pt-24 pb-6 text-center">
+		<h2 class="text-4xl italic md:text-6xl">{headline}</h2>
+		<p class="mt-2 max-w-xl text-lg md:text-xl">{description}</p>
+		<a href={cta.href} class="mt-8 rounded-lg bg-stone-100 px-8 py-4 font-sans text-xs font-bold uppercase tracking-wide text-stone-900 hover:bg-white">
+			{cta.label}
+		</a>
+		{ctaNote && <p class="mt-3 font-sans text-xs uppercase">{ctaNote}</p>}
+	</div>
+</section>
+
+<style>
+	.grain {
+		background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+	}
+</style>

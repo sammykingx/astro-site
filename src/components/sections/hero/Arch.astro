@@ -1,0 +1,98 @@
+---
+/**
+ * Hero: Arch Gallery
+ *
+ * Look:    small pill label and one quiet line, then three tall arched images on
+ *          cream. Mobile shows one rounded image that cross-fades through all three.
+ * Suits:   brands whose photography does the selling.
+ * Avoid:   clients with weak or mismatched photos.
+ * Needs:   three portrait images, at least 900 x 1300, subject centred.
+ * Fonts:   by eye (unconfirmed): a grotesk like Suisse Int'l (paid),
+ *          free: Instrument Sans.
+ * Install: npm i @fontsource/instrument-sans
+ * Reference Site: https://claudetype.com/
+ * Install Required Fonts: npm i @fontsource/inter @fontsource/instrument-serif @fontsource/instrument-sans
+ */
+
+// import "@fontsource/instrument-sans/400.css";
+// import "@fontsource/instrument-sans/600.css";
+
+import { Image } from "astro:assets";
+import type { ImageMetadata } from "astro";
+
+interface Slide {
+	readonly alt: string;
+	readonly image?: ImageMetadata; // shimmer shows until one is set
+}
+
+// Drop 1, 2 and 3 (any image type) into this folder and they replace the shimmers
+const files = import.meta.glob<{ default: ImageMetadata }>(
+	"/src/assets/images/hero/arch/*.{png,jpg,jpeg,webp,avif}",
+	{ eager: true },
+);
+
+const findImage = (name: string): ImageMetadata | undefined =>
+	Object.entries(files).find(([path]) => path.split("/").pop()?.startsWith(`${name}.`))?.[1]
+		.default;
+
+const eyebrow = "Independent Atelier";
+const heading = "A House of Quiet Details";
+const slides: readonly [Slide, Slide, Slide] = [
+	{ alt: "Signature handbag", image: findImage("arch-bag") },
+	{ alt: "Hair accessories worn from behind", image: findImage("hair-care") },
+	{ alt: "Embossed packaging", image: findImage("packaging") },
+];
+---
+
+<section class="bg-[#fcfbf7] px-2 pt-24 text-center text-[#2b1b1b] md:px-4 md:pt-32 font-['Instrument_Sans',sans-serif]">
+	<p class="inline-block rounded-full border border-black/10 px-2 py-0.5 text-[11px] font-semibold">{eyebrow}</p>
+	<h1 class="mt-3 mb-7 text-lg md:mb-4">{heading}</h1>
+
+	<div class="grid gap-4 md:grid-cols-3">
+		{slides.map(({ alt, image }, i) => (
+			<figure
+				class="slide relative aspect-4/5 overflow-hidden rounded-3xl max-md:[grid-area:1/1] md:aspect-5/8 md:rounded-b-none md:rounded-t-[999px]"
+				style={`--delay: ${i * 4 - 12}s`}
+			>
+				<div class="shimmer absolute inset-0" aria-hidden="true"></div>
+				{image && (
+					<Image
+						src={image}
+						alt={alt}
+						widths={[480, 768, 1080]}
+						sizes="(min-width: 768px) 33vw, 100vw"
+						loading="eager"
+						class="relative size-full object-cover"
+					/>
+				)}
+			</figure>
+		))}
+	</div>
+</section>
+
+<style>
+	.shimmer {
+		background: linear-gradient(100deg, #e9e6df 30%, #f6f4ee 50%, #e9e6df 70%) 0 0 / 200% 100%;
+		animation: shimmer 1.6s linear infinite;
+	}
+
+	@keyframes shimmer {
+		to { background-position: -200% 0; }
+	}
+
+	@media (max-width: 767px) {
+		.slide {
+			animation: fade 12s var(--delay) infinite;
+		}
+	}
+
+	@keyframes fade {
+		0%, 28% { opacity: 1; }
+		33%, 95% { opacity: 0; }
+		100% { opacity: 1; }
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.shimmer, .slide { animation: none; }
+	}
+</style>

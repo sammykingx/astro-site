@@ -9,11 +9,14 @@
  * Avoid:   light heroes (bar text is light), or deep multi-level menus.
  * Use in:  the "nav" slot of HeroEditorialCampaign, or over any dark section.
  * Install: npm i @fontsource/cormorant-garamond
+ * Reference site: https://www.vonder.ai/
  */
-import "@fontsource/cormorant-garamond/500.css";
+
+// import "@fontsource/cormorant-garamond/500.css";
+
 import { Image } from "astro:assets";
 import type { ImageMetadata } from "astro";
-import type { AnchorLink } from "../../../types";
+import type { AnchorLink } from "../../../../types";
 
 interface Category extends AnchorLink {
 	readonly count?: number;

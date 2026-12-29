@@ -1,0 +1,43 @@
+---
+import Layout from "../../../layouts/Layout.astro"
+import MarlowHeaderChild from "../../../components/global/header/marlow/MarlowParent.astro";
+import ReferenceImage from "../../../components/global/ShowCaseImage.astro";
+import MarlowHeroParent from "../../../components/sections/hero/marlow/MarlowParent.astro";
+import portrait from "../../../assets/images/hero/man-grey-jacket.png";
+---
+
+<Layout title="Hero: Editorial Campaign" description="Design preview." noindex>
+    
+	<MarlowHeroParent
+		wordmark="Marlow"
+		tagline="Modern tailoring"
+		headline="Cut for the way you move"
+		description="Jackets made to measure, from first fitting to final stitch."
+		image={portrait}
+		imageAlt="Man in a grey jacket"
+		badge={{ title: "New Season", subtitle: "2027 collection" }}
+		cta={{ href: "#", label: "Pre-order now" }}
+		ctaNote="Free first fitting"
+	>
+		<MarlowHeaderChild
+			slot="nav"
+			brand="Marlow"
+			shopAllHref="/shop"
+			accountHref="/account"
+			cartHref="/cart"
+			contactHref="/contact"
+			categories={[
+				{ label: "Jackets", href: "/shop/jackets", count: 6 },
+				{ label: "Trousers", href: "/shop/trousers", count: 4 },
+			]}
+			links={[
+				{ label: "Home", href: "/" },
+				{ label: "Tailoring", href: "/tailoring" },
+				{ label: "Company", href: "/company" },
+				{ label: "Find a retailer", href: "/retailers" },
+				{ label: "Support", href: "/support" },
+			]}
+		/>
+	</MarlowHeroParent>
+	<ReferenceImage name="editorial-campaign" />
+</Layout>

@@ -1,0 +1,31 @@
+#  Website Inspiration Sites
+- [Webby Awards Living Sites](https://winners.webbyawards.com/winners/websites-and-mobile-sites/general-desktop-mobile-sites/living?years=0)
+- [Awwwards](https://www.awwwards.com/)
+
+- [UI LIbrary dot dev](https://uilibrary.dev/library/hero?and=gallery)
+   - [Claudy Pet](https://uilibrary.dev/library/claude-type-9675a5?tab=sections)
+
+# Hero Inspo
+- [Supa Hero](https://supahero.io/)
+- [Hero Gallery](https://hero.gallery/)
+- [Recent designs](https://recent.design/websites)
+
+## Footer Inspirations
+- [Footer](https://www.footer.design/)
+- [One Page Love](https://onepagelove.com/section/footer)
+
+## Section-by-Section Libraries
+- [Unsection](https://www.unsection.com/category/footer-section-design): Breaks modern websites down into individual building blocks (including heroes, navbars, bento grids, and 450+ footers) with filters for style and layout.
+- [Details.so](https://www.details.so/inspo/category/footer): Lets you browse cropped sections from real websites—including heroes, footers, and micro-interactions—side by side.
+- [Saaspo](https://saaspo.com/section-type/saas-footer-section-examples): Focused on modern SaaS and tech websites, with dedicated filterable tabs specifically for hero sections and footers.
+- [Mobbin (Web Sections)](https://mobbin.com/explore/sites/sections/hero-section): Offers a massive searchable library of real website sections tagged by visual style (light/dark, minimal, 3D, scroll effects).
+
+## Full sites
+- [Minimal Gallery](https://minimal.gallery/lord/)
+- [A1 Gallery](https://www.a1.gallery/type/agency)
+
+## Potential CLients Inspo
+ - [Build a blog](https://docs.astro.build/en/tutorial/3-components/1/)
+ - [Kai's Portfolio theme for store](https://kais-astro.flowmance.com/): For jjewwels
+ - [Tcc template site](https://lowfield.galleycms.com/)
+ - [Japa consults coutries section](https://www.zenarate.com/): Can also use it for the full site too

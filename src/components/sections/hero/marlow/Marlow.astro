@@ -8,7 +8,9 @@
  * Avoid:   clients without a sharp portrait, or with long names.
  * Needs:   transparent cut-out (head and torso, flat bottom edge, 1500px+ tall),
  *          a 4 to 9 letter word, a short headline.
- * Nav:     put an overlay header in the "nav" slot.
+ * Fonts:   by eye (unconfirmed): wordmark like Canela (paid), free: Marcellus.
+ *          Italic and body like Tiempos (paid), free: Newsreader.
+ *          Button like Söhne (paid), free: Inter.
  * Restyle: gradient colours, font, image height.
  * Install: npm i @fontsource/cormorant-garamond
  */
@@ -16,22 +18,20 @@
 // import "@fontsource/cormorant-garamond/400-italic.css";
 import { Image } from "astro:assets";
 import {
-	getHeroEditorialCampaignData,
-	type HeroEditorialCampaignProps,
-} from "../../../loaders/hero/editorial-campaign";
+	getMarlowHeroData,
+	type MarlowHeroProps,
+} from "../../../../loaders/hero/marlow";
 
-interface Props extends HeroEditorialCampaignProps {}
+interface Props extends MarlowHeroProps {}
 
 const {
 	wordmark, tagline, headline, description, image, imageAlt,
 	cta, ctaNote, badge, wordmarkSize, leaves,
-} = getHeroEditorialCampaignData(Astro.props);
+} = getMarlowHeroData(Astro.props);
 ---
 
 <section class="@container relative isolate flex min-h-svh flex-col overflow-hidden bg-linear-to-br from-[#4a5248] via-[#6f6e60] to-[#57574c] text-stone-100 font-['Cormorant_Garamond',serif]">
 	<div class="grain pointer-events-none absolute inset-0 -z-10 opacity-25 mix-blend-overlay"></div>
-
-	<div class="relative z-30"><slot name="nav" /></div>
 
 	<div class="px-[4cqw] pt-16">
 		<h1 class="text-center font-medium uppercase leading-[0.8]" style={`font-size: ${wordmarkSize}`}>

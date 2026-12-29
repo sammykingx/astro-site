@@ -2,7 +2,7 @@ import type { ImageMetadata } from "astro";
 import type { AnchorLink } from "../../types";
 
 
-export interface HeroEditorialCampaignProps {
+export interface MarlowHeroProps {
   readonly wordmark: string;
   readonly tagline: string;
   readonly headline: string;
@@ -20,7 +20,7 @@ interface Leaf {
   readonly angle: number;
 }
 
-interface HeroEditorialCampaignData extends HeroEditorialCampaignProps {
+interface MarlowHeroData extends MarlowHeroProps {
   readonly wordmarkSize: string;
   readonly leaves: readonly Leaf[];
 }
@@ -31,9 +31,9 @@ const LEAVES: readonly Leaf[] = Array.from({ length: 7 }, (_, i) => {
   return { x: 6 + 10 * t * t, y: 30 + 26 * t, angle: -40 * t };
 });
 
-export function getHeroEditorialCampaignData(
-  props: HeroEditorialCampaignProps,
-): HeroEditorialCampaignData {
+export function getMarlowHeroData(
+  props: MarlowHeroProps,
+): MarlowHeroData {
   return {
     ...props,
     wordmarkSize: `${Math.min(115 / props.wordmark.length, 30)}cqw`,

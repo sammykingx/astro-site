@@ -117,12 +117,7 @@ const hasSidebar = Astro.slots.has("sidebar");
   </body>
 </html>
 ```
-## Last stop
- - [starking template](https://sarking.galleycms.com/about/)
- - [Build a blog](https://docs.astro.build/en/tutorial/3-components/1/)
- - [Kai's Portfolio theme for store](https://kais-astro.flowmance.com/)
- - [Tcc template site](https://lowfield.galleycms.com/)
- 
+
 ## Key concepts
 - [Template directives reference](https://docs.astro.build/en/reference/directives-reference/)
 - [Template expressions reference](https://docs.astro.build/en/reference/astro-syntax/)

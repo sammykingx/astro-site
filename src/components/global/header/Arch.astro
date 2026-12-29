@@ -1,0 +1,117 @@
+---
+/**
+ * Header: Floating Pill
+ *
+ * Look:    soft rounded bar floating at the top, logo dead centre. The menu is
+ *          a rounded sheet with an expandable list and a dark button at the bottom.
+ * Suits:   studios, boutiques, type, beauty and fashion brands.
+ * Avoid:   sites with more than four top-level links.
+ * Fonts:   by eye (unconfirmed): Inter (free). Menu "Aa" samples come from paid
+ *          display serifs (e.g. Romie), free: Instrument Serif.
+ * Install: npm i @fontsource/inter @fontsource/instrument-serif
+ */
+// import "@fontsource/inter/400.css";
+// import "@fontsource/instrument-serif/400.css";
+import type { AnchorLink } from "../../../types";
+
+interface MenuItem extends AnchorLink {
+	readonly badge: string;
+}
+
+const brand = "Nove";
+const left: readonly AnchorLink[] = [{ label: "Bespoke", href: "/bespoke" }];
+const collections: { readonly label: string; readonly items: readonly MenuItem[] } = {
+	label: "Collections",
+	items: [
+		{ label: "Riviera", href: "/collections/riviera", badge: "12 pieces" },
+		{ label: "Sienna", href: "/collections/sienna", badge: "10 pieces" },
+		{ label: "Marais", href: "/collections/marais", badge: "20 pieces" },
+		{ label: "Ode", href: "/collections/ode", badge: "1 piece" },
+	],
+};
+const visit: AnchorLink = { label: "Visit", href: "/visit" };
+const cart: AnchorLink = { label: "Cart", href: "/cart" };
+const cta = { label: "Book a fitting", href: "/book", tag: "Free" } as const;
+const link = "rounded-full px-3 py-2 hover:bg-black/5";
+---
+
+<header data-pill-header class="fixed inset-x-4 top-4 z-40 mx-auto grid h-12 max-w-2xl grid-cols-[1fr_auto_1fr] items-center rounded-3xl bg-[#f2f1ec] px-2 text-[15px] text-[#2b1b1b] font-['Inter',sans-serif]">
+	<div>
+		<button type="button" data-menu-open aria-label="Open menu" aria-haspopup="dialog" class="grid size-10 place-content-center gap-1 md:hidden">
+			{[0, 1, 2].map(() => <span class="h-px w-4 bg-current" />)}
+		</button>
+		<nav aria-label="Primary" class="hidden gap-2 md:flex">
+			<button type="button" data-menu-open aria-haspopup="dialog" class={`${link} cursor-pointer`}>{collections.label}</button>
+			{left.map(({ href, label }) => <a href={href} class={link}>{label}</a>)}
+		</nav>
+	</div>
+	<a href="/" class="text-2xl font-['Instrument_Serif',serif]">{brand}</a>
+	<div class="flex justify-end gap-2">
+		<a href={visit.href} class={`${link} hidden md:block`}>{visit.label}</a>
+		<a href={cart.href} class={link}>{cart.label}</a>
+	</div>
+
+	<dialog aria-label="Site menu" class="sheet m-4 h-[calc(100dvh-2rem)] max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-none md:mx-auto md:h-fit md:max-w-2xl flex-col gap-2 overflow-hidden rounded-3xl bg-[#f2f1ec] p-2 text-[#2b1b1b] backdrop:bg-[#fcfbf7]/70 open:flex">
+		<div class="grid h-10 shrink-0 grid-cols-[1fr_auto_1fr] items-center px-2">
+			<button type="button" data-menu-close aria-label="Close menu" class="justify-self-start text-2xl">&times;</button>
+			<span class="text-2xl font-['Instrument_Serif',serif]">{brand}</span>
+			<a href={cart.href} class="justify-self-end">{cart.label}</a>
+		</div>
+		<div class="flex min-h-0 flex-auto flex-col gap-2 overflow-y-auto">
+		<details open class="group shrink-0">
+			<summary class="grid h-24 md:h-16 cursor-pointer list-none place-items-center rounded-2xl bg-white">{collections.label}</summary>
+			<ul>
+				{collections.items.map(({ href, label, badge }) => (
+					<li class="border-b border-black/10 last:border-0">
+						<a href={href} class="grid h-20 md:h-14 grid-cols-[1fr_auto_1fr] items-center px-2">
+							<span aria-hidden="true" class="text-2xl font-['Instrument_Serif',serif]">Aa</span>
+							<span>{label}</span>
+							<span class="justify-self-end rounded-full bg-black/5 px-2 py-1 text-[10px]">{badge}</span>
+						</a>
+					</li>
+				))}
+			</ul>
+		</details>
+		{[...left, visit].map(({ href, label }) => (
+			<a href={href} class="grid h-24 md:h-16 shrink-0 place-items-center rounded-2xl bg-black/5">{label}</a>
+		))}
+		</div>
+		<a href={cta.href} class="mt-auto flex h-24 md:h-16 shrink-0 items-center justify-center gap-2 rounded-2xl bg-[#2b1b1b] text-white">
+			{cta.label}
+			<span class="rounded-full bg-green-900/60 px-2 py-0.5 text-[10px] text-green-300">{cta.tag}</span>
+		</a>
+	</dialog>
+</header>
+
+<script>
+	document.querySelectorAll<HTMLElement>("[data-pill-header]").forEach((header) => {
+		const dialog = header.querySelector<HTMLDialogElement>("dialog");
+
+		header.querySelectorAll("[data-menu-open]").forEach((button) => {
+			button.addEventListener("click", () => dialog?.showModal());
+		});
+		header.querySelector("[data-menu-close]")?.addEventListener("click", () => dialog?.close());
+		// A click on the backdrop targets the dialog itself
+		dialog?.addEventListener("click", (event) => {
+			if (event.target === dialog) dialog.close();
+		});
+	});
+</script>
+
+<style>
+	.sheet[open] {
+		animation: reveal 0.25s ease-out;
+	}
+
+	@keyframes reveal {
+		from { opacity: 0; transform: translateY(-0.5rem); }
+	}
+
+	:global(html:has([data-pill-header] dialog[open])) {
+		overflow: hidden;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.sheet[open] { animation: none; }
+	}
+</style>
