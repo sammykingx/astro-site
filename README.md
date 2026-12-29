@@ -44,3 +44,11 @@ All commands are run from the root of the project, from a terminal:
 ## 👀 Want to learn more?
 
 Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+
+- Professional stack name: **Headless Django + Islands Architecture** or **Headless Python + Islands Architecture**
+- Playful stack name:
+    - **DARS Stack**: (Django, Astro, REST, SQL)
+    - **FARS Stack**: (FastAPI, Astro, REST, SQL)
+    - **PARS Stack**: (Python, Astro, REST, SQL)
+
+Astro can either build to static files served directly by Nginx/Caddy with almost zero RAM overhead, or run as a lightweight SSR process alongside

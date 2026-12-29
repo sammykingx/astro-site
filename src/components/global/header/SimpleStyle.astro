@@ -1,13 +1,37 @@
 ---
-import { SITE_NAME, NAV_LINKS } from "../../constants";
+import { SITE_NAME, NAV_LINKS } from "../../../constants";
+import type { AnchorLink } from "../../../types";
+
+
+interface HeaderLink extends AnchorLink {
+	readonly isCurrent: boolean;
+}
+
+interface HeaderData {
+	readonly siteName: string;
+	readonly links: readonly HeaderLink[];
+}
 
 const trim = (path: string) => path.replace(/\/$/, "") || "/";
-const current = trim(Astro.url.pathname);
+function getHeaderData(pathname: string): HeaderData {
+	const current = trim(pathname);
+
+	return {
+		siteName: SITE_NAME,
+		links: NAV_LINKS.map((link) => ({
+			...link,
+			isCurrent: trim(link.href) === current,
+		})),
+	};
+}
+
+const { siteName, links } = getHeaderData(Astro.url.pathname);
+const { woodMarkName } = Astro.props;
 ---
 
 <header class="border-b border-gray-200">
 	<div class="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-4 px-4 py-4">
-		<a href="/" class="text-lg font-semibold">{SITE_NAME}</a>
+		<a href="/" class="text-2xl font-semibold">{woodMarkName ?? siteName}</a>
 
 		<button
 			id="menu-toggle"
@@ -21,11 +45,11 @@ const current = trim(Astro.url.pathname);
 
 		<nav id="site-nav" class="hidden w-full md:block md:w-auto">
 			<ul class="flex flex-col gap-3 md:flex-row md:gap-6">
-				{NAV_LINKS.map(({ href, label }) => (
+				{links.map(({ href, label, isCurrent }) => (
 					<li>
 						<a
 							href={href}
-							aria-current={trim(href) === current ? "page" : undefined}
+							aria-current={isCurrent ? "page" : undefined}
 							class="text-gray-600 hover:text-gray-900 aria-[current=page]:font-medium aria-[current=page]:text-gray-900"
 						>
 							{label}
@@ -38,8 +62,8 @@ const current = trim(Astro.url.pathname);
 </header>
 
 <script>
-	const toggle = document.querySelector("#menu-toggle");
-	const nav = document.querySelector("#site-nav");
+	const toggle = document.querySelector<HTMLButtonElement>("#menu-toggle");
+	const nav = document.querySelector<HTMLElement>("#site-nav");
 
 	toggle?.addEventListener("click", () => {
 		const isHidden = nav?.classList.toggle("hidden");

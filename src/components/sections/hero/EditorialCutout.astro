@@ -1,0 +1,54 @@
+---
+/**
+ * Hero: Editorial Cutout
+ *
+ * Look:    oversized serif wordmark, subject overlapping it, small italic tagline,
+ *          muted single-colour backdrop in a rounded panel.
+ * Suits:   fashion, eyewear, jewellery, beauty, personal brands.
+ * Avoid:   clients without a good photo, or with long names.
+ * Needs:   a transparent cut-out (portrait, about 1200px+ wide, cropped flat at
+ *          the bottom) and one short word (about 4 to 9 letters).
+ * Restyle: backdrop and text colours, the font imports, the image height.
+ * Install: npm i @fontsource/cormorant-garamond
+ */
+// import "@fontsource/cormorant-garamond/500.css";
+// import "@fontsource/cormorant-garamond/400-italic.css";
+
+import { Image } from "astro:assets";
+import {
+	getHeroEditorialCutoutData,
+	type HeroEditorialCutoutProps,
+} from "../../../loaders/hero/editorial-cutout";
+
+interface Props extends HeroEditorialCutoutProps {}
+
+const { wordmark, tagline, image, imageAlt, cta, wordmarkSize } =
+	getHeroEditorialCutoutData(Astro.props);
+---
+
+<section class="p-2">
+	<div class="@container relative isolate h-[85svh] min-h-112 overflow-hidden rounded-lg bg-slate-400 text-stone-100 font-['Cormorant_Garamond',serif]">
+		<div class="absolute inset-x-0 top-[6%] px-[3cqw]">
+			<h1 class="text-center font-medium uppercase leading-[0.8]" style={`font-size: ${wordmarkSize}`}>
+				{wordmark}
+			</h1>
+			<p class="relative z-20 mt-[2cqw] text-right text-lg italic md:text-2xl">{tagline}</p>
+		</div>
+
+		<Image
+			src={image}
+			alt={imageAlt}
+			widths={[640, 960, 1280]}
+			sizes="(min-width: 768px) 60vw, 100vw"
+			loading="eager"
+			fetchpriority="high"
+			class="absolute bottom-0 left-1/2 z-10 h-[70%] w-full -translate-x-1/2 object-contain object-bottom"
+		/>
+
+		{cta && (
+			<a href={cta.href} class="absolute bottom-6 left-6 z-20 rounded-md bg-stone-100 px-5 py-3 text-lg text-slate-900 hover:bg-white">
+				{cta.label}
+			</a>
+		)}
+	</div>
+</section>

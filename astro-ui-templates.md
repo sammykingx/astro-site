@@ -35,3 +35,6 @@ Page-band and landing-page blocks—such as heroes, feature grids, pricing, and 
 
 1. [Aymu Free Astro Sections & Themes](https://aymu.dev/library/templates?) — Free and paid Astro + Tailwind CSS sections and themes (heroes, pricing, feature grids, footers)
 
+## Design Inspiration Sites
+- [Webby Awards Living Sites](https://winners.webbyawards.com/winners/websites-and-mobile-sites/general-desktop-mobile-sites/living?years=0)
+- [Awwwards](https://www.awwwards.com/)

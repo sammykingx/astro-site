@@ -1,0 +1,23 @@
+---
+import Layout from "../../layouts/Layout.astro"
+import MarlowHeader from "../../components/global/header/OverlayMinimal.astro";
+import ReferenceImage from "../../components/global/ShowCaseImage.astro";
+import HeroEditorialCampaign from "../../components/sections/hero/EditorialCampaign.astro";
+import portrait from "../../assets/images/hero/man-grey-jacket.png";
+---
+
+<Layout title="Hero: Editorial Campaign" description="Design preview." noindex>
+    
+	<HeroEditorialCampaign
+		wordmark="Marlow"
+		tagline="Modern tailoring"
+		headline="Cut for the way you move"
+		description="Jackets made to measure, from first fitting to final stitch."
+		image={portrait}
+		imageAlt="Man in a grey jacket"
+		badge={{ title: "New Season", subtitle: "2027 collection" }}
+		cta={{ href: "#", label: "Pre-order now" }}
+		ctaNote="Free first fitting"
+	/>
+	<ReferenceImage name="editorial-campaign" />
+</Layout>

@@ -8,6 +8,7 @@ This template uses plain JavaScript across `.astro` frontmatter and `.js` module
 astro-app/
 ├── public/                       # Static files served as-is (favicon, fonts, manifest)
 ├── src/
+│   ├── env.d.ts                  # Type checking for custom global types or type import.meta.env
 │   ├── constants.ts              # holds site identity (name, nav links) that layouts and components all read
 │   ├── assets/                   # Vite-processed images, SVGs, and media
 │   ├── loaders/                  # Typescript data builders
@@ -22,13 +23,21 @@ astro-app/
 │   │   ├── sections/             # Swappable page blocks (Hero, FeaturesGrid, FAQ, CTA)
 │   │   └── features/             # app-like, stateful, or backend-connected modules (AuthForm, DataTable)
 │   ├── layouts/                  # HTML document shells (BaseLayout, AuthLayout)
+|
+|   |   ├── BaseLayout.astro          # <html>, <head>, global CSS, <Toast />
+|   |   ├── MarketingLayout.astro     # Public Navbar + Footer (Home, About, Pricing, Blog Index)
+|   │   |   └── BlogPostLayout.astro  # Wraps MarketingLayout: Article header, reading width, author bio
+|   |   ├── ProseLayout.astro         # Legal & Docs (narrow text + sidebar TOC, no blog metadata)
+|   |   ├── AppLayout.astro           # Authenticated Dashboard
+|   |   └── StatusLayout.astro        # 404, 500, Payment Complete, Email Verified
+|
 │   ├── lib/                      # Core JS utilities, API clients & 3rd-party setups
 │   │   ├── api/                  # Fetch helpers/clients for Django/FastAPI/Go
 │   │   ├── alpine/               # Alpine.js stores, directives & Alpine.data()
-│   │   │   └── index.js          # Astro Alpine entrypoint
+│   │   │   └── index.ts          # Astro Alpine entrypoint
 │   │   ├── gsap/                 # GSAP registration & reusable animation presets
-│   │   │   ├── index.js          # Registers ScrollTrigger, Flip, etc. once
-│   │   │   └── animations.js     # Reusable timelines (fadeUp, staggerCards)
+│   │   │   ├── index.ts          # Registers ScrollTrigger, Flip, etc. once
+│   │   │   └── animations.ts     # Reusable timelines (fadeUp, staggerCards)
 │   │   └── utils/                # Pure JS helpers (formatters, class mergers)
 │   ├── pages/                    # File-based routes (index.astro, about.astro, etc.)
 │   └── styles/                   # Modular CSS architecture
@@ -48,11 +57,45 @@ astro-app/
 
 Holds files that must be copied as-is into the final build output without bundling or filename hashing. Put ``favicon.ico``, ``robots.txt``, ``site.webmanifest``, Open Graph images with fixed paths, or static font files here. Do not use it for images you want Astro/Vite to optimize or transform.
 
-2. ``src/assets/`` — Bundled & Processed Media
+2. ``src/env.d.ts`` — Typescript IntelliSense
+
+In an Astro app, **src/env.d.ts** is the ambient TypeScript declaration file that gives your project autocomplete and type checking for custom global types and import.meta.env variables.
+- [Astro Docs on env.d.ts](https://docs.astro.build/en/guides/environment-variables/#intellisense-for-typescript)
+- [Type safe env variables](https://docs.astro.build/en/guides/environment-variables/#type-safe-environment-variables)
+
+```ts
+// Define the variable schema
+import { defineConfig, envField } from "astro/config";
+
+export default defineConfig({
+  env: {
+    schema: {
+      API_URL: envField.string({ context: "client", access: "public", optional: true }),
+      PORT: envField.number({ context: "server", access: "public", default: 4321 }),
+      API_SECRET: envField.string({ context: "server", access: "secret" }),
+    }
+  }
+})
+
+// Use variables from your schema
+import { API_URL } from "astro:env/client";
+import { API_SECRET } from "astro:env/server";
+
+const data = await fetch(`${API_URL}/users`, {
+  method: "GET",
+  headers: {
+    "Content-Type": "application/json",
+    "Authorization": `Bearer ${API_SECRET}`
+  },
+})
+
+```
+
+3. ``src/assets/`` — Bundled & Processed Media
 
 Holds images, SVGs, and media files imported inside .astro components or .js modules. Keeping media here lets Astro and Vite optimize, resize, inline, or bundle assets cleanly as part of the build pipeline.
 
-3. ``src/components/ui/`` — Reusable UI Primitives
+4. ``src/components/ui/`` — Reusable UI Primitives
 
 Holds small, presentation-focused building blocks (``Button.astro``, ``Badge.astro``, ``Modal.astro``, ``Dropdown.astro``). Components here should stay reusable across projects, accept ``props/slots`` cleanly, and avoid hardcoding specific page sections or backend API logic.
 

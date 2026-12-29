@@ -120,4 +120,18 @@ const hasSidebar = Astro.slots.has("sidebar");
 ## Last stop
  - [starking template](https://sarking.galleycms.com/about/)
  - [Build a blog](https://docs.astro.build/en/tutorial/3-components/1/)
- - [Learning Astro components](https://docs.astro.build/en/basics/astro-components/)
+ - [Kai's Portfolio theme for store](https://kais-astro.flowmance.com/)
+ - [Tcc template site](https://lowfield.galleycms.com/)
+ 
+## Key concepts
+- [Template directives reference](https://docs.astro.build/en/reference/directives-reference/)
+- [Template expressions reference](https://docs.astro.build/en/reference/astro-syntax/)
+- [Components](https://docs.astro.build/en/basics/astro-components/)
+- [Layouts](https://docs.astro.build/en/basics/layouts/)
+
+## Top URL-to-DESIGN.md Generators
+- [DesignSystems.one (Website → design.md)](https://www.designsystems.one/tools/website-to-design-md): Parses a URL's stylesheets and CSS custom properties into a design.md reference, W3C design tokens JSON, and a Tailwind v4 @theme block that maps directly to your `src/styles/theme.css`.
+- [Microlink DESIGN.md Generator](https://microlink.io/tools/design-md): Opens the target site in a real headless browser to inspect computed styles (colors, type scale, spacing, shadows, and component states) across light or dark mode with no sign-up required.
+- [Context.dev DESIGN.md Generator](https://www.context.dev/free-tools/design-md-generator): Extracts colors, typography styles, component specs, border radii, and spacing scales into a clean DESIGN.md with copy-paste prompts for Cursor, Claude Code, or Codex.
+- [MiroMiro DESIGN.md Generator](https://miromiro.app/api/design-md-generator): Generates linter-compliant DESIGN.md files from live URLs and also offers a Chrome extension if you want to extract pages behind a login wall.
+- [DesignMD.me](https://designmd.me/): Extracts multi-page design systems into DESIGN.md and lets you interactively remix or swap color palettes in a live preview editor before exporting
