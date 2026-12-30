@@ -29,8 +29,10 @@ Reusable UI building blocks and primitives that fit around a custom layout shell
    - [Templates for Static Sites](https://astrocomponents.dev/templates/)
    - [Components for Static Sites and Apps](https://astrocomponents.dev/components/)
 
-## Section Templates
+## Full Website & Section Templates
 
 Page-band and landing-page blocks—such as heroes, feature grids, pricing, and footers—that can be copied into `.astro` files or static HTML pages.
 
 1. [Aymu Free Astro Sections & Themes](https://aymu.dev/library/templates?) — Free and paid Astro + Tailwind CSS sections and themes (heroes, pricing, feature grids, footers)
+
+2. [Webscale.pl](https://webscale.pl/en/astro-templates/)
