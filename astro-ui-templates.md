@@ -29,6 +29,8 @@ Reusable UI building blocks and primitives that fit around a custom layout shell
    - [Templates for Static Sites](https://astrocomponents.dev/templates/)
    - [Components for Static Sites and Apps](https://astrocomponents.dev/components/)
 
+- [3D icon packs](https://themesmotion.com/)
+
 ## Full Website & Section Templates
 
 Page-band and landing-page blocks—such as heroes, feature grids, pricing, and footers—that can be copied into `.astro` files or static HTML pages.

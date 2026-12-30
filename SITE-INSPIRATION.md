@@ -32,11 +32,15 @@
 - TCC Montreal Website Redesign
    - A first time preloader greeting and then a music track loader for bg audio(just 3 songs for now)
    - Hero section is dark overlay image or video with white header bg color to accomodate the logo
-      - [Hero and header design](https://colabs.com.au/) also get section design styles from here.
+      - [Hero and header design](https://colabs.com.au/) also get section design styles from here.(From supa hero)
    - [Lowfield](https://lowfield.galleycms.com/)
    - [Forma](https://webscale.pl/preview/forma/): Design style for the theme, border
       - Useful sections are _**Good results starts with...**_, _**Spaces with character**_
    - [Verba](https://webscale.pl/preview/verba/): The header overlay on mobile, footer design
 
-- [Japa consults coutries section](https://www.zenarate.com/): Can also use it for the full site too
+- Japa consults
+   - [Hero section and design styles](https://monzo.com/)
+   - [All countries section](https://www.zenarate.com/)
+   - [Verba footer](https://webscale.pl/preview/verba/)
+
 - [Sanjo Clinic website](https://webscale.pl/preview/ivory/)
