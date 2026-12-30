@@ -25,7 +25,6 @@ interface Slide {
 	readonly image?: ImageMetadata; // shimmer shows until one is set
 }
 
-// Drop 1, 2 and 3 (any image type) into this folder and they replace the shimmers
 const files = import.meta.glob<{ default: ImageMetadata }>(
 	"/src/assets/images/hero/arch/*.{png,jpg,jpeg,webp,avif}",
 	{ eager: true },

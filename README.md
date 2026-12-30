@@ -2,6 +2,9 @@
 
 ```sh
 npm create astro@latest -- --template basics
+
+# remove @astroot-Houston as repo contributor (do this on a fresh install)
+git commit --ammend --reset-author --no-edit
 ```
 
 > 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
