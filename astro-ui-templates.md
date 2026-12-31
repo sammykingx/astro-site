@@ -38,3 +38,5 @@ Page-band and landing-page blocks—such as heroes, feature grids, pricing, and 
 1. [Aymu Free Astro Sections & Themes](https://aymu.dev/library/templates?) — Free and paid Astro + Tailwind CSS sections and themes (heroes, pricing, feature grids, footers)
 
 2. [Webscale.pl](https://webscale.pl/en/astro-templates/)
+
+3. [Flomance.com](https://www.flowmance.com/all-templates?platform=astro)

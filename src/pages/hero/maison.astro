@@ -1,0 +1,21 @@
+---
+import Layout from "@layouts/Layout.astro"
+import SimpleStyleHeader from "@global/header/SimpleStyle.astro";
+import HeroEditorialCutout from "@sections/hero/Maison.astro";
+import FooterWordmarkStyle1 from "@global/footer/WordmarkStyle1.astro";
+import ReferenceImage from "@global/ShowCaseImage.astro";
+import placeholder from "@images/cutout-image-style-1.png";
+---
+
+<Layout>
+    <SimpleStyleHeader woodMarkName="Maison"/>
+    <HeroEditorialCutout
+		wordmark="Maison"
+		tagline="Considered eyewear"
+		image={placeholder}
+		imageAlt="Placeholder portrait"
+		cta={{ href: "#", label: "Shop the collection" }}
+	/>
+    <ReferenceImage name="editorial-cutout" />
+    <FooterWordmarkStyle1/>
+</Layout>

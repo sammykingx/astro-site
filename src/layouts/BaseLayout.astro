@@ -1,76 +1,112 @@
 ---
-// import "../styles/global.css";
-import SimpleStyleHeader from "../components/global/header/SimpleStyle.astro";
-// import Footer from "../components/Footer.astro";
+/**
+ * BaseLayout: document shell for every page.
+ * Order: skip link, header, main (flex-1, pins footer), footer, floating actions.
+ * Widths: the layout never constrains content. Header, Section and Footer
+ * each paint full-bleed and wrap their content in `container-page`.
+ */
+import "../styles/app.css";
 import { SITE_NAME } from "../constants";
-
-// Change these per site
-const LOCALE = "en";
-const DEFAULT_IMAGE = "/og-default.png"; // put a 1200x630 image in public/
+import Header from "@global/header/SimpleStyle.astro";
+import Footer from "@global/footer/WordmarkStyle1.astro";
+import FloatingActions from "../components/ui/FloatingActions.astro";
 
 interface Props {
-	title: string;
-	description: string;
-	image?: string;
-	type?: "website" | "article";
-	noindex?: boolean;
+  title?: string;
+  description?: string;
+  image?: string;
+  imageAlt?: string;
+  type?: "website" | "article";
+  lang?: string;
+  locale?: string;
+  alternates?: { lang: string; href: string }[];
+  noindex?: boolean;
+  jsonLd?: Record<string, unknown>;
+  /** sticky: takes space. overlay: floats over the hero. static: scrolls away. */
+  header?: "sticky" | "overlay" | "static";
 }
 
 const {
-	title,
-	description,
-	image = DEFAULT_IMAGE,
-	type = "website",
-	noindex = false,
+  title,
+  description = SITE.description,
+  image = SITE.ogImage,
+  imageAlt = SITE.name,
+  type = "website",
+  lang = "en",
+  locale = "en_CA",
+  alternates = [],
+  noindex = false,
+  jsonLd,
+  header = "sticky",
 } = Astro.props;
 
-// Both need `site` set in astro.config.mjs
-const canonicalURL = new URL(Astro.url.pathname, Astro.site);
-const imageURL = new URL(image, Astro.site);
+const pageTitle = title ? `${title} | ${SITE_NAME}` : SITE_NAME;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const ogImage = new URL(image, Astro.site);
 
-const pageTitle = title === SITE_NAME ? title : `${title} | ${SITE_NAME}`;
+const headerClass = {
+  sticky: "sticky top-0 z-40 bg-surface pt-safe",
+  overlay: "fixed inset-x-0 top-0 z-40 pt-safe",
+  static: "relative pt-safe",
+}[header];
 ---
 
 <!doctype html>
-<html lang={LOCALE}>
-	<head>
-		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width, initial-scale=1" />
-		<meta name="generator" content={Astro.generator} />
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 
-		<title>{pageTitle}</title>
-		<meta name="description" content={description} />
-		<link rel="canonical" href={canonicalURL} />
-		{noindex && <meta name="robots" content="noindex, nofollow" />}
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta name="robots" content={noindex ? "noindex, nofollow" : "index, follow"} />
+    {alternates.map((alt) => (
+      <link rel="alternate" hreflang={alt.lang} href={new URL(alt.href, Astro.site)} />
+    ))}
 
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
+    <meta property="og:type" content={type} />
+    <meta property="og:site_name" content={SITE_NAME} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:alt" content={imageAlt} />
+    <meta property="og:locale" content={locale} />
+    <meta name="twitter:card" content="summary_large_image" />
 
-		<!-- Open Graph -->
-		<meta property="og:type" content={type} />
-		<meta property="og:site_name" content={SITE_NAME} />
-		<meta property="og:title" content={title} />
-		<meta property="og:description" content={description} />
-		<meta property="og:url" content={canonicalURL} />
-		<meta property="og:image" content={imageURL} />
+    <meta name="theme-color" content={SITE.themeColor} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 
-		<!-- X/Twitter falls back to the og: tags for the rest -->
-		<meta name="twitter:card" content="summary_large_image" />
+    {jsonLd && (
+      <script
+        is:inline
+        type="application/ld+json"
+        set:html={JSON.stringify(jsonLd).replace(/</g, "\\u003c")}
+      />
+    )}
+    <slot name="head" />
+  </head>
 
-		<!-- Page-specific extras: fonts, JSON-LD, etc. -->
-		<slot name="head" />
-	</head>
-	<body class="flex min-h-screen flex-col bg-white text-gray-900 antialiased">
-		<slot name="header">
-			<SimpleStyleHeader />
-		</slot>
+  <body class="flex flex-col">
+    <a
+      href="#main"
+      class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-sm focus:bg-surface focus:px-4 focus:py-2"
+    >
+      Skip to content
+    </a>
 
-		<main class="mx-auto w-full max-w-5xl flex-1 px-4 py-8">
-			<slot />
-		</main>
+    <div class={headerClass}>
+      <slot name="header"><Header /></slot>
+    </div>
 
-		<!-- <slot name="footer">
-			<Footer />
-		</slot> -->
-	</body>
+    <main id="main" tabindex="-1" class="flex-1">
+      <slot />
+    </main>
+
+    <slot name="footer"><Footer /></slot>
+
+    <slot name="floating"><FloatingActions /></slot>
+  </body>
 </html>
