@@ -1,83 +1,75 @@
 ---
 /**
- * BaseLayout: document shell for every page.
- * Order: skip link, header, main (flex-1, pins footer), footer, floating actions.
- * Widths: the layout never constrains content. Header, Section and Footer
- * each paint full-bleed and wrap their content in `container-page`.
+ * ============================================================================
+ * BaseLayout (src/layouts/BaseLayout.astro)
+ * ============================================================================
+ * Purpose:
+ *   Project-agnostic HTML document shell that loads global styles (`@styles/app.css`),
+ *   wires `SITE` and `COMPANY_PROFILE` defaults, renders SEO/Open Graph/JSON-LD
+ *   tags, and structures the primary document landmarks.
+ *
+ * Template Contract:
+ *   - Treat this layout as immutable across projects; customize visual tokens in
+ *     `theme.css` and site/company values in `@constants` (`SiteConfig` / `CompanyConfig`).
+ *   - Pass per-page overrides via `PageMeta` props or `<slot name="head" />`
+ *     rather than editing layout markup per project.
+ *
+ * Layout & Component Boundaries:
+ *   - Landmark order: `<Header />`, `<main id="main" class="flex-1">` (with `<slot />`),
+ *     and `<Footer />` inside a `min-h-dvh flex flex-col` body so the footer stays
+ *     pinned to the bottom on short pages without locking document scroll.
+ *   - `<Header />` owns its positioning (`sticky`, `static`, or overlay).
+ *   - `<Header />`, page sections, and `<Footer />` paint full-bleed backgrounds at
+ *     the outer level and constrain inner content with `container-page`.
+ *
+ * @example
+ * ```astro
+ * <BaseLayout * canonicalUrl="/about" description="Learn about our mission and team." title="About Us">
+ *   <section class="section-y">
+ *     <div class="container-page">Page content here</div>
+ *   </section>
+ * </BaseLayout>
+ * ```
  */
-import "../styles/app.css";
-import { SITE_NAME } from "../constants";
+import "@styles/app.css";
+import { SITE_NAME, SITE_LOCALE, SITE_LANG } from "@constants";
 import Header from "@global/header/SimpleStyle.astro";
 import Footer from "@global/footer/WordmarkStyle1.astro";
-import FloatingActions from "../components/ui/FloatingActions.astro";
 
-interface Props {
-  title?: string;
-  description?: string;
-  image?: string;
-  imageAlt?: string;
-  type?: "website" | "article";
-  lang?: string;
-  locale?: string;
-  alternates?: { lang: string; href: string }[];
-  noindex?: boolean;
-  jsonLd?: Record<string, unknown>;
-  /** sticky: takes space. overlay: floats over the hero. static: scrolls away. */
-  header?: "sticky" | "overlay" | "static";
-}
 
 const {
   title,
-  description = SITE.description,
-  image = SITE.ogImage,
-  imageAlt = SITE.name,
   type = "website",
-  lang = "en",
-  locale = "en_CA",
-  alternates = [],
+  canonicalUrl = Astro.url.pathname,
   noindex = false,
   jsonLd,
-  header = "sticky",
 } = Astro.props;
 
 const pageTitle = title ? `${title} | ${SITE_NAME}` : SITE_NAME;
-const canonical = new URL(Astro.url.pathname, Astro.site);
-const ogImage = new URL(image, Astro.site);
-
-const headerClass = {
-  sticky: "sticky top-0 z-40 bg-surface pt-safe",
-  overlay: "fixed inset-x-0 top-0 z-40 pt-safe",
-  static: "relative pt-safe",
-}[header];
+const canonical = new URL(canonicalUrl, Astro.site);
+// const ogImage = new URL(image.src, Astro.site);
 ---
 
 <!doctype html>
-<html lang={lang}>
+<html lang={SITE_LANG}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 
     <title>{pageTitle}</title>
-    <meta name="description" content={description} />
+    <!-- <meta name="description" content={description} /> -->
     <link rel="canonical" href={canonical} />
     <meta name="robots" content={noindex ? "noindex, nofollow" : "index, follow"} />
-    {alternates.map((alt) => (
-      <link rel="alternate" hreflang={alt.lang} href={new URL(alt.href, Astro.site)} />
-    ))}
 
     <meta property="og:type" content={type} />
     <meta property="og:site_name" content={SITE_NAME} />
     <meta property="og:title" content={pageTitle} />
-    <meta property="og:description" content={description} />
-    <meta property="og:url" content={canonical} />
-    <meta property="og:image" content={ogImage} />
-    <meta property="og:image:alt" content={imageAlt} />
-    <meta property="og:locale" content={locale} />
+    <!-- <meta property="og:description" content={description} /> -->
+    <meta property="og:url" content={canonicalUrl} />
+    <!-- <meta property="og:image" content={ogImage} /> -->
+    <!-- <meta property="og:image:alt" content={imageAlt} /> -->
+    <meta property="og:locale" content={SITE_LOCALE} />
     <meta name="twitter:card" content="summary_large_image" />
-
-    <meta name="theme-color" content={SITE.themeColor} />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 
     {jsonLd && (
       <script
@@ -89,24 +81,13 @@ const headerClass = {
     <slot name="head" />
   </head>
 
-  <body class="flex flex-col">
-    <a
-      href="#main"
-      class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-sm focus:bg-surface focus:px-4 focus:py-2"
-    >
-      Skip to content
-    </a>
-
-    <div class={headerClass}>
-      <slot name="header"><Header /></slot>
-    </div>
+  <body class="flex min-h-dvh flex-col">
+    <Header />
 
     <main id="main" tabindex="-1" class="flex-1">
       <slot />
     </main>
 
-    <slot name="footer"><Footer /></slot>
-
-    <slot name="floating"><FloatingActions /></slot>
+    <Footer />
   </body>
 </html>

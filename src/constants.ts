@@ -1,6 +1,8 @@
 import type { AnchorLink } from "./types";
 
 export const SITE_NAME = "My Site";
+export const SITE_LANG = "en";
+export const SITE_LOCALE = "en_NG";
 export const CONTACT_EMAIL = "hello@example.com";
 export const BUILT_BY = "Clarové Systems";
 

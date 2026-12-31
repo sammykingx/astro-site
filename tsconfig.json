@@ -13,8 +13,9 @@
       "@images/*": ["./src/assets/images/*"],
       "@svgs/*": ["./src/assets/svgs/*"],
       "@loaders/*": ["./src/loaders/*"],
+      "@styles/*": ["./src/styles/*"],
       "@constants": ["./src/constants.ts"],
-      "@types": ["./src/types.ts"]
+      "@types": ["./src/types.ts"],
     }
   }
 }
