@@ -7,30 +7,40 @@ This template uses plain JavaScript across `.astro` frontmatter and `.js` module
 ```sh
 astro-app/
 ├── public/                       # Static files served as-is (favicon, fonts, manifest)
+├── docs/
+│   ├── architecture.md
+│   ├── design.md
+│   └── ...
+|
 ├── src/
 │   ├── env.d.ts                  # Type checking for custom global types or type import.meta.env
 │   ├── constants.ts              # holds site identity (name, nav links) that layouts and components all read
 │   ├── assets/                   # Vite-processed images, SVGs, and media
+│   │   ├── images/
+│   │   ├── svg/
+|   |   └── ...
+|   |
 │   ├── loaders/                  # Typescript data builders
 │   │   ├── global/               # 
 |   │   │   ├── header.ts
 |   │   │   ├── footer.ts
-|   │   │   ├── ...
-|   |   ├── ...
+|   │   │   └── ...
+|   |   └── ...
+|   |
 │   ├── components/
 │   │   ├── ui/                   # Small, reusable primitives (Button, Modal, Dropdown)
 │   │   ├── global/               # Persistent chrome (Navbar, Footer, Sidebar)
 │   │   ├── sections/             # Swappable page blocks (Hero, FeaturesGrid, FAQ, CTA)
 │   │   └── features/             # app-like, stateful, or backend-connected modules (AuthForm, DataTable)
+|   |
 │   ├── layouts/                  # HTML document shells (BaseLayout, AuthLayout)
-|
 |   |   ├── BaseLayout.astro          # <html>, <head>, global CSS, <Toast />
 |   |   ├── MarketingLayout.astro     # Public Navbar + Footer (Home, About, Pricing, Blog Index)
 |   │   |   └── BlogPostLayout.astro  # Wraps MarketingLayout: Article header, reading width, author bio
 |   |   ├── ProseLayout.astro         # Legal & Docs (narrow text + sidebar TOC, no blog metadata)
 |   |   ├── AppLayout.astro           # Authenticated Dashboard
 |   |   └── StatusLayout.astro        # 404, 500, Payment Complete, Email Verified
-|
+|   |
 │   ├── lib/                      # Core JS utilities, API clients & 3rd-party setups
 │   │   ├── api/                  # Fetch helpers/clients for Django/FastAPI/Go
 │   │   ├── alpine/               # Alpine.js stores, directives & Alpine.data()
@@ -39,14 +49,16 @@ astro-app/
 │   │   │   ├── index.ts          # Registers ScrollTrigger, Flip, etc. once
 │   │   │   └── animations.ts     # Reusable timelines (fadeUp, staggerCards)
 │   │   └── utils/                # Pure JS helpers (formatters, class mergers)
-│   ├── pages/                    # File-based routes (index.astro, about.astro, etc.)
+│   ├── pages/                    # File-based routes (index.astro, about.astro, 404.astro, 500.astro,etc.)
 │   └── styles/                   # Modular CSS architecture
 │       ├── app.css               # Main entry point importing the partials below
 │       ├── base.css              # Fonts, darkmode setup, etc
 │       ├── theme.css             # Tailwind v4 @theme variables (colors, fonts, spacing)
 │       ├── keyframes.css         # Custom @keyframes and animation definitions
 │       └── components.css        # Reusable multi-utility classes (@layer components)
-├── astro.config.mjs
+│       └── utilities.css         # Reusable utility classes (@layer utilities)
+├── AGENTS.mjs
+├── README.md
 ├── package.json
 ├── tsconfig.json
 └── package-lock.json
